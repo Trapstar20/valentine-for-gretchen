@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Gretchen 💜</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #6a0dad, #b57edc);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 45px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      max-width: 420px;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 32px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .yes {
+      background: #9b5de5;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+      color: black;
+      position: absolute;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Hey Gretchen 💜</h1>
+    <p>I have a few questions for you…</p>
+    <button class="yes" onclick="next()">Okay 😌</button>
+  </div>
+
+  <audio id="song" loop>
+    <source src="https://files.catbox.moe/9z3y5m.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const song = document.getElementById("song");
+    const card = document.getElementById("card");
+
+    document.body.addEventListener("click", () => {
+      song.play().catch(()=>{});
+    }, { once: true });
+
+    let step = 0;
+
+    const screens = [
+      {
+        title: "Quick question 💭",
+        text: "Do you remember February 24th?",
+        buttons: ["Of course 💜", "How could I forget 😏"]
+      },
+      {
+        title: "Another one…",
+        text: "Is purple still your favorite color?",
+        buttons: ["Always 💜", "Obviously 😌"]
+      },
+      {
+        title: "Be honest 👀",
+        text: "Did you expect this website?",
+        buttons: ["Not at all 😭", "You’re extra lol"]
+      },
+      {
+        title: "Important one 💭",
+        text: "Are you ready to keep making memories with me?",
+        buttons: ["Yes 💜", "Absolutely 😌"]
+      },
+      {
+        title: "Okay last question…",
+        text: "Like… last last question",
+        buttons: ["I’m ready 😳", "Ask it already"]
+      }
+    ];
+
+    function next() {
+      if (step < screens.length) {
+        const s = screens[step];
+        card.innerHTML = `
+          <h1>${s.title}</h1>
+          <p>${s.text}</p>
+          <button class="yes" onclick="next()">${s.buttons[0]}</button>
+          <button class="yes" onclick="next()">${s.buttons[1]}</button>
+        `;
+        step++;
+      } else {
+        finalQuestion();
+      }
+    }
+
+    function finalQuestion() {
+      card.innerHTML = `
+        <h1>Gretchen 💜</h1>
+        <p>Will you be my Valentine?</p>
+        <button class="yes" onclick="yes()">Yes 💜</button>
+        <button class="no" id="no">No 🙃</button>
+      `;
+
+      const noBtn = document.getElementById("no");
+      noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      });
+    }
+
+    function yes() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          flex-direction:column;
+          background:linear-gradient(135deg,#6a0dad,#b57edc);
+          font-family:Arial;
+          text-align:center;
+          color:white;">
+          <h1 style="font-size:50px;">Happy Valentine’s 💜</h1>
+          <p style="font-size:24px;">February 24th was just the beginning 😌</p>
+        </div>
+      `;
+      song.play();
+    }
+  </script>
+
+</body>
+</html>
